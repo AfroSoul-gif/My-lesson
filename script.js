@@ -9,13 +9,11 @@ const cubeMesh = new THREE.Mesh(
   cubeGeo,
   cubeMa
 );
+scene.add(cubeMesh);
 light.position.set(2,3,4);
 scene.add(light);
 const ambient = new THREE.AmbientLight(0xffffff, 0.5);
 scene.add(ambient);
-scene.add(cubeMesh);
-
-
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight,0.1, 1000);
 camera.position.z=5;
