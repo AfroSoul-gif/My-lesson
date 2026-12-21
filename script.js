@@ -3,13 +3,18 @@ import * as THREE from 'three';
 let scene = new THREE.Scene();
 
 const cubeGeo = new THREE.BoxGeometry(1,1,1);
-const cubeMa = new THREE.MeshBasicMaterial({color: "green"});
-
+const cubeMa = new THREE.MeshStandardMaterial({color: "green"});
+const light = new THREE.DirectionalLight(0xffffff, 3);
 const cubeMesh = new THREE.Mesh(
   cubeGeo,
   cubeMa
 );
+light.position.set(2,3,4);
+scene.add(light);
+const ambient = new THREE.AmbientLight(0xffffff, 0.5);
+scene.add(ambient);
 scene.add(cubeMesh);
+
 
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight,0.1, 1000);
