@@ -11,10 +11,19 @@ const cubeMesh = new THREE.Mesh(
 );
 scene.add(cubeMesh);
 
+
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight,0.1, 1000);
 camera.position.z=5;
 
 const mycanvas = document.querySelector('.showOn');
 const renderer = new THREE.WebGLRenderer({canvas: mycanvas});
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.render(scene,camera);
+function tick(){
+  cubeMesh.rotation.x += 0.01;
+  cubeMesh.rotation.y += 0.01;
+  renderer.render(scene,camera);
+  requestAnimationFrame(tick);
+}
+tick();
+
+
