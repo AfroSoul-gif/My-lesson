@@ -17,5 +17,5 @@ camera.position.z=5;
 
 const mycanvas = document.querySelector('.showOn');
 const renderer = new THREE.WebGLRenderer({canvas: mycanvas});
-
+renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.render(scene,camera);
