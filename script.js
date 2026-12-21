@@ -6,13 +6,12 @@ const cubeGeo = new THREE.BoxGeometry(1,1,1);
 const cubeMa = new THREE.MeshBasicMaterial({color: "green"});
 
 const cubeMesh = new THREE.Mesh(
-  cubeGeo, cubeMa
+  cubeGeo,
+  cubeMa
 );
-
 scene.add(cubeMesh);
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight,0.1, 1000);
-
 camera.position.z=5;
 
 const mycanvas = document.querySelector('.showOn');
