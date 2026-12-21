@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Step 1</title>
+    <script type="importmap">
+     {"imports":{ "three": "https://unpkg.com/three@0.160.0/build/three.module.js"}}
+    </script>
+  </head>
+  <body>
+   <canvas class="showOn"></canvas>
+   <script type="module" src="script.js"></script>
+  </body>
+</html>
