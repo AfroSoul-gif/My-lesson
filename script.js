@@ -1,0 +1,21 @@
+import * as THREE from 'three';
+
+let scene = new THREE.Scene();
+
+const cubeGeo = new THREE.BoxGeometry(1,1,1);
+const cubeMa = new THREE.MeshBasicMaterial({color: "green"});
+
+const cubeMesh = new THREE.Mesh(
+  cubeGeo, cubeMa
+);
+
+scene.add(cubeMesh);
+
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 1000);
+
+camera.position.z=5;
+
+const mycanvas = document.querySelector('.showOn');
+const renderer = new THREE.WebGLRenderer({canvas: mycanvas});
+
+renderer.render(scene,camera);
