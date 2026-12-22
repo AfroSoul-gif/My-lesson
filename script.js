@@ -5,18 +5,18 @@ let scene = new THREE.Scene();
 const cubeGeo = new THREE.BoxGeometry(1,1,1);
 const cubeMa = new THREE.MeshStandardMaterial({color: "green"});
 const light = new THREE.DirectionalLight(0xffffff, 3);
-const axes = new THREE.AxesHelper(5);
-
 const cubeMesh = new THREE.Mesh(
   cubeGeo,
   cubeMa
 );
 scene.add(cubeMesh);
+const axes = new THREE.AxesHelper(5);
+scene.add(axes);
 light.position.set(2,3,4);
 scene.add(light);
 const ambient = new THREE.AmbientLight(0xffffff, 0.5);
 scene.add(ambient);
-scene.add(axes);
+
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight,0.1, 1000);
 camera.position.z=5;
