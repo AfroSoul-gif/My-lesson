@@ -11,7 +11,6 @@ const pointLight = new THREE.PointLight(0xffffff, 5);
 const gridHelper = new THREE.GridHelper(100, 100);
 const axes = new THREE.AxesHelper(5);
 const ambient = new THREE.AmbientLight(0xffffff, 0.5);
-
 pointLight.position.set(2, 2, 2);
 const cubeMesh = new THREE.Mesh(
   cubeGeo,
@@ -49,11 +48,14 @@ renderer.setPixelRatio(maxPixelRatio);
 const controls = new OrbitControls(camera, mycanvas);
 controls.enableDamping = true;
 //controls.autoRotate = true;
+const autoRotateButton = document.querySelector('.button1');
+const stopAutoRotateButton = document.querySelector('.button2');
 
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+autoRotateButton.addEventListener('click', () => {
+  controls.autoRotate = true;
+});
+stopAutoRotateButton.addEventListener('click', () => {
+  controls.autoRotate = false;
 });
 
 function animate() {
