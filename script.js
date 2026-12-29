@@ -4,13 +4,16 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 let scene = new THREE.Scene();
 
-const cubeGeo = new THREE.BoxGeometry(1,1,1,20,20,20);
+const cubeGeo = new THREE.SphereGeometry(1,64,64);
 const cubeMa = new THREE.MeshStandardMaterial({color: "white"});
 const light = new THREE.DirectionalLight(0xffffff, 3);
 const pointLight = new THREE.PointLight(0xffffff, 5);
 const gridHelper = new THREE.GridHelper(100, 100);
 const axes = new THREE.AxesHelper(5);
 const ambient = new THREE.AmbientLight(0xffffff, 0.5);
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let mode = 0;
 pointLight.position.set(2, 2, 2);
 const cubeMesh = new THREE.Mesh(
   cubeGeo,
@@ -50,12 +53,45 @@ controls.enableDamping = true;
 //controls.autoRotate = true;
 const autoRotateButton = document.querySelector('.button1');
 const stopAutoRotateButton = document.querySelector('.button2');
+const modeButton = document.querySelector('.button3');
 
 autoRotateButton.addEventListener('click', () => {
   controls.autoRotate = true;
 });
 stopAutoRotateButton.addEventListener('click', () => {
   controls.autoRotate = false;
+});
+// Pointer events for interaction with the mesh vertices, allowing the user to deform the sphere based on mouse movement and modifier keys
+window.addEventListener('pointerdown', e =>{
+  mode = e.shiftKey ? 1: e.altKey ? -1 : 0;
+  controls.enabled = mode === 0;
+});
+window.addEventListener('pointerup', () => {
+  mode = 0;
+  controls.enabled = true;
+});
+window.addEventListener('pointermove', e => {
+  if (!mode) return;
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObjects([cubeMesh]);
+  if (!intersects.length) return;
+  const hit = intersects[0];
+  const pos = cubeGeo.attributes.position;
+  const p = new THREE.Vector3();
+  const local = cubeMesh.worldToLocal(hit.point.clone());
+  for (let i = 0; i < pos.count; i++) {
+    p.fromBufferAttribute(pos, i);
+    if (p.distanceTo(local) < 0.5) {
+      const falloff = Math.cos((p.distanceTo(local)/0.5)*Math.PI * 0.5);
+      const dir = local.clone().normalize();
+      p.addScaledVector(dir, mode * falloff * falloff * 0.1);
+      pos.setXYZ(i, p.x, p.y, p.z);
+    }
+  }
+  pos.needsUpdate = true;
+  cubeMesh.geometry.computeVertexNormals();
 });
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -69,4 +105,3 @@ function animate() {
   renderer.render(scene, camera);
 }
 animate();
-
