@@ -1,14 +1,13 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
-
+import { TransformControls } from 'three/addons/controls/TransformControls.js';
 let scene = new THREE.Scene();
 
 const cubeGeo = new THREE.SphereGeometry(1,64,64);
 const cubeMa = new THREE.MeshStandardMaterial({color: "white"});
 const light = new THREE.DirectionalLight(0xffffff, 3);
 const pointLight = new THREE.PointLight(0xffffff, 5);
-const gridHelper = new THREE.GridHelper(100, 100);
+const gridHelper = new THREE.GridHelper(50, 50);
 const axes = new THREE.AxesHelper(5);
 const ambient = new THREE.AmbientLight(0xffffff, 0.5);
 const raycaster = new THREE.Raycaster();
@@ -38,8 +37,8 @@ cubeMesh.position.y=1;
 //lightHelper.update();
 
 
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight,0.1, 1000);
-camera.position.z=5;
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth/window.innerHeight,0.9, 1000);
+camera.position.set(0, 10, 16);
 
 
 const mycanvas = document.querySelector('.showOn');
@@ -64,7 +63,7 @@ stopAutoRotateButton.addEventListener('click', () => {
 // Pointer events for interaction with the mesh vertices, allowing the user to deform the sphere based on mouse movement and modifier keys
 window.addEventListener('pointerdown', e =>{
   mode = e.shiftKey ? 1: e.altKey ? -1 : 0;
-  controls.enabled = mode === 0;
+  controls.enabled = mode === 0 && !transformControls.axis;
 });
 window.addEventListener('pointerup', () => {
   mode = 0;
@@ -93,11 +92,30 @@ window.addEventListener('pointermove', e => {
   pos.needsUpdate = true;
   cubeMesh.geometry.computeVertexNormals();
 });
+const transformControls = new TransformControls(camera, mycanvas);
+transformControls.attach(cubeMesh);
+transformControls.setMode('scale');
+scene.add(transformControls);
+
+transformControls.addEventListener('dragging-changed', (event) => {
+  controls.enabled = !event.value;
+});
+window.addEventListener('keydown', (event) => {
+  if (event.key === '1') {
+    transformControls.setMode('translate');
+  } else if (event.key === '2') {
+    transformControls.setMode('rotate');
+  } else if (event.key === '3') {
+    transformControls.setMode('scale');
+  }
+});
+
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
+
 
 function animate() {
   requestAnimationFrame(animate);
