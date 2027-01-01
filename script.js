@@ -5,15 +5,18 @@ let scene = new THREE.Scene();
 
 const cubeGeo = new THREE.SphereGeometry(1,64,64);
 const cubeMa = new THREE.MeshStandardMaterial({color: "white"});
-const light = new THREE.DirectionalLight(0xffffff, 3);
+const light = new THREE.DirectionalLight(0xffffff, 2);
 const pointLight = new THREE.PointLight(0xffffff, 5);
 const gridHelper = new THREE.GridHelper(50, 50);
 const axes = new THREE.AxesHelper(5);
-const ambient = new THREE.AmbientLight(0xffffff, 0.5);
+const ambient = new THREE.HemisphereLight(0xffffff, 0x444444, 1.2);
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
+const fill = new THREE.DirectionalLight(0xffffff, 2);
+//fill.position.set(5, 10, 7);
+//scene.add(fill);
 let mode = 0;
-pointLight.position.set(2, 2, 2);
+//pointLight.position.set(5, 10, 7);
 const cubeMesh = new THREE.Mesh(
   cubeGeo,
   cubeMa
@@ -23,8 +26,8 @@ scene.background = new THREE.Color("black");
 scene.add(pointLight);
 scene.add(gridHelper);
 scene.add(axes);
-light.position.set(2,3,0);
-scene.add(light);
+//light.position.set(-5,3,-5);
+//scene.add(light);
 scene.add(ambient);
 
 cubeMesh.scale.x = 1;
@@ -102,11 +105,16 @@ transformControls.addEventListener('dragging-changed', (event) => {
 });
 window.addEventListener('keydown', (event) => {
   if (event.key === '1') {
+    transformControls.attach(cubeMesh);
     transformControls.setMode('translate');
   } else if (event.key === '2') {
+    transformControls.attach(cubeMesh);
     transformControls.setMode('rotate');
   } else if (event.key === '3') {
+    transformControls.attach(cubeMesh);
     transformControls.setMode('scale');
+  }else if (event.key === '4') { 
+    transformControls.detach();
   }
 });
 
