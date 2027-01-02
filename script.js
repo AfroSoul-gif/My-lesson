@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
 let scene = new THREE.Scene();
 
+// Create the geometry and material for the cube mesh.
 const cubeGeo = new THREE.SphereGeometry(1,64,64);
 const cubeMa = new THREE.MeshStandardMaterial({color: "white"});
 const light = new THREE.DirectionalLight(0xffffff, 2);
@@ -21,6 +22,8 @@ const cubeMesh = new THREE.Mesh(
   cubeGeo,
   cubeMa
 );
+
+// Add the cube mesh to the scene.
 scene.add(cubeMesh);
 scene.background = new THREE.Color("black");
 scene.add(pointLight);
@@ -30,6 +33,7 @@ scene.add(axes);
 //scene.add(light);
 scene.add(ambient);
 
+// Initialize the cube mesh with default scale and position.
 cubeMesh.scale.x = 1;
 cubeMesh.scale.y = 1;
 cubeMesh.scale.z = 1;
@@ -52,7 +56,8 @@ renderer.setPixelRatio(maxPixelRatio);
 
 const controls = new OrbitControls(camera, mycanvas);
 controls.enableDamping = true;
-//controls.autoRotate = true;
+
+// Buttons for controlling auto rotation and transform controls modes.
 const autoRotateButton = document.querySelector('.button1');
 const stopAutoRotateButton = document.querySelector('.button2');
 const modeButton = document.querySelector('.button3');
@@ -72,6 +77,8 @@ window.addEventListener('pointerup', () => {
   mode = 0;
   controls.enabled = true;
 });
+
+// Pointer events for interaction with the mesh vertices, allowing the user to deform the sphere based on mouse movement and modifier keys.
 window.addEventListener('pointermove', e => {
   if (!mode) return;
   mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -95,6 +102,8 @@ window.addEventListener('pointermove', e => {
   pos.needsUpdate = true;
   cubeMesh.geometry.computeVertexNormals();
 });
+
+// Initialize transform controls for the cube mesh.
 const transformControls = new TransformControls(camera, mycanvas);
 transformControls.attach(cubeMesh);
 transformControls.setMode('scale');
@@ -103,6 +112,29 @@ scene.add(transformControls);
 transformControls.addEventListener('dragging-changed', (event) => {
   controls.enabled = !event.value;
 });
+
+// Buttons for controlling transform controls modes.
+let moveButton = document.querySelector('.move');
+let rotateButton = document.querySelector('.rotate');
+let scaleButton = document.querySelector('.scale');
+let detachButton = document.querySelector('.detach');
+moveButton.addEventListener('click', () => {
+  transformControls.attach(cubeMesh);
+  transformControls.setMode('translate');
+});
+rotateButton.addEventListener('click', () => {
+  transformControls.attach(cubeMesh);
+  transformControls.setMode('rotate');
+});
+scaleButton.addEventListener('click', () => {
+  transformControls.attach(cubeMesh);
+  transformControls.setMode('scale');
+});
+detachButton.addEventListener('click', () => {
+  transformControls.detach();
+});
+
+// Keyboard shortcuts for transform controls modes.
 window.addEventListener('keydown', (event) => {
   if (event.key === '1') {
     transformControls.attach(cubeMesh);
@@ -118,13 +150,14 @@ window.addEventListener('keydown', (event) => {
   }
 });
 
+// Handle window resize to update camera and renderer.
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-
+// Animation loop for rendering the scene.
 function animate() {
   requestAnimationFrame(animate);
   controls.update();
